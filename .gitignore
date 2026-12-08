@@ -1,0 +1,13 @@
+/out/
+/AppData/
+/Recovery*/
+/Compiler/
+/Engine/
+/UI/
+*.dll
+*.exe
+*.whl
+*.dmp
+*.log
+*.pdb
+clipboard-build-config.h
