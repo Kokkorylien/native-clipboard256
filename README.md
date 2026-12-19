@@ -12,6 +12,22 @@
 - `clipboard-supervisor.exe` 等待 Windhawk 退出事件，记录退出码并自动重新启动。正常驻留不轮询进程列表或剪贴板内容。
 - 当前用户的 Windows 登录任务启动监督程序；任务无运行时限，允许电池供电。
 
+## 可选更新：Win+V 历史动图恢复
+
+从 QQ 复制 GIF、切换到另一张图片，再用 Win+V 点旧 GIF 时，系统可能只粘贴白底静图。助手根据历史记录 ID 或 Windows 图片缓存重新提供原文件、GIF/PNG 和 HTML 格式，移除白底位图。普通新复制不做转换。面板缩略图仍可能静止。
+
+已有安装无需重装 Windhawk。另需 .NET Framework 4.8 开发包和 Windows 10/11 SDK。在仓库目录用当前用户的管理员 PowerShell 执行（路径替换为自己的便携版目录）：
+
+```powershell
+.\image-restore.ps1 -WindhawkRoot 'C:\Tools\Windhawk' -Action Install
+# 单独停止并取消助手自启动；卸载主程序前也请先执行此命令
+.\image-restore.ps1 -WindhawkRoot 'C:\Tools\Windhawk' -Action Stop
+```
+
+- 验收：在支持动图的输入框用 Win+V 选另一张图，再点旧 GIF，检查**第一次自动插入**的结果。单机已验证 QQ 透明 GIF；另按 Ctrl+V 不算这项验收。透明 PNG 尚未单独实机验证。
+- 仅处理带历史标记、有单图 HTML 和可用原图的记录，单图最多 4 MiB。QQ 原图匹配盘符根目录下的 `QQ\Tencent Files` 标准子目录。只有位图的记录无法还原。只支持位图的应用可能无法粘贴，部分应用会插入文件。
+- 助手登录任务为 `NativeClipboard256ImageRestore`。匹配的 QQ 原图另存为当前用户 DPAPI 加密副本，位于 `%LOCALAPPDATA%\NativeClipboard256\Images`，成功同步后清理移出历史的副本。无源文件时会写临时明文图片，下次剪贴板变化时尝试删除。异常退出或停止后可能留存，停止助手后可手动清理该目录。
+
 ## 兼容性与已知限制
 
 - Windows 11 **x64**，Windhawk 便携版；开发验证使用 **Windhawk 1.7.3**。
